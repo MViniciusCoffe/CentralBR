@@ -1,0 +1,162 @@
+/* Páginas de conteúdo (login, minhas análises), no tema escuro do globo.
+   O body tem overflow: hidden por causa do globo, então a página rola aqui. */
+.pagina {
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #050510;
+  color: white;
+  padding: 2rem 1rem;
+}
+
+.conteudo {
+  max-width: 48rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cabecalho h1 {
+  font-size: 1.75rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.link {
+  color: #8fb3ff;
+}
+
+.cartao {
+  background-color: #111;
+  border: 1px solid #2a2a40;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo input,
+.campo textarea {
+  padding: 0.6rem;
+  border-radius: 0.35rem;
+  border: 1px solid #3a3a55;
+  background-color: #050510;
+  color: white;
+  font: inherit;
+}
+
+.campo textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.campoMarcado {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.botao,
+.botaoSecundario,
+.botaoPerigo {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 0.35rem;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s ease-in-out;
+}
+
+.botao {
+  background-color: #2c2cac;
+}
+
+.botao:hover {
+  background-color: #1a1a7a;
+}
+
+.botaoSecundario {
+  background-color: #2a2a40;
+}
+
+.botaoSecundario:hover {
+  background-color: #3a3a55;
+}
+
+.botaoPerigo {
+  background-color: #a32626;
+}
+
+.botaoPerigo:hover {
+  background-color: #7a1a1a;
+}
+
+.botao:disabled,
+.botaoSecundario:disabled,
+.botaoPerigo:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.erro {
+  color: #ff8a8a;
+  font-size: 0.9rem;
+}
+
+.aviso {
+  color: #9be89b;
+  font-size: 0.9rem;
+}
+
+.meta {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.selo {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  background-color: #2a2a40;
+}
+
+.descricao {
+  white-space: pre-wrap;
+  opacity: 0.9;
+}
+
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

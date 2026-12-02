@@ -1,87 +1,56 @@
-"use client";
+import { idValido } from "../lib/analises";
+import { createClient, supabaseConfigurado } from "../lib/supabase/server";
+import HomeView from "./HomeView";
 
-import dynamic from "next/dynamic";
-import Image from "next/image";
-import { useState } from "react";
-import { SettingsPanel } from "../components/SettingsPanel/SettingsPanel";
-import { ZoomControl } from "../components/ZoomControl";
-import styles from "../styles/Home.module.css";
+const ERRO_ANALISE =
+  "Análise não encontrada. Ela pode ter sido excluída ou ser privada.";
 
-const Globe = dynamic(() => import("../components/Globe"), {
-  ssr: false,
-  loading: ({ error, retry }) => {
-    if (error) {
-      console.error("Falha ao carregar o globo", error);
-      return (
-        <div className={styles.mainLoader}>
-          <p>Não foi possível carregar o mapa.</p>
-          <pre>{error.message}</pre>
-          <button type="button" onClick={retry}>
-            Tentar novamente
-          </button>
-        </div>
-      );
-    }
-    return <div className={styles.mainLoader}>Carregando mapa...</div>;
-  },
-});
+// Busca no servidor a análise de /?analise=<id>. A RLS só devolve a análise
+// se ela for do usuário logado ou estiver marcada como pública.
+async function carregarAnalise(supabase, id) {
+  if (!idValido(id)) return { erro: ERRO_ANALISE };
 
-export default function Home() {
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [coords, setCoords] = useState(null);
+  const { data, error } = await supabase
+    .from("analises")
+    .select("id, titulo, descricao, nivel, indicador_x, ano")
+    .eq("id", id)
+    .maybeSingle();
 
-  function formatCoordToDegree(value, isLat) {
-    const abs = Math.abs(value);
-    const degrees = Math.floor(abs);
-    const minutesFloat = (abs - degrees) * 60;
-    const minutes = Math.floor(minutesFloat);
-    const seconds = Math.floor((minutesFloat - minutes) * 60);
-    const direction = isLat ? (value >= 0 ? "N" : "S") : value >= 0 ? "E" : "W";
+  if (error) {
+    console.error("Falha ao carregar análise:", error.message);
+    return { erro: "Não foi possível carregar a análise. Tente novamente." };
+  }
+  if (!data) return { erro: ERRO_ANALISE };
+  return { analise: data };
+}
 
-    return `${degrees}° ${minutes}' ${seconds}" ${direction}`;
+export default async function Home({ searchParams }) {
+  const { analise: analiseId } = await searchParams;
+
+  if (!supabaseConfigurado()) {
+    return (
+      <HomeView
+        usuario={null}
+        analise={null}
+        erroAnalise={analiseId ? ERRO_ANALISE : null}
+      />
+    );
   }
 
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { analise = null, erro = null } = analiseId
+    ? await carregarAnalise(supabase, analiseId)
+    : {};
+
   return (
-    <div className={styles.container}>
-      <main className={styles.main}>
-        <div className={styles.globoWrapper}>
-          <Globe onCoordsChange={setCoords} />
-        </div>
-        <div className={styles.windRose}>
-          <Image
-            src="/img/wind-rose.png"
-            alt="Wind Rose"
-            width={120}
-            height={120}
-            priority
-            draggable="false"
-          />
-        </div>
-      </main>
-
-      <footer className={styles.footer}>
-        <p>Dados públicos · Projeto de portfólio</p>
-        <p>
-          {coords
-            ? `${formatCoordToDegree(coords.lat, true)} | ${formatCoordToDegree(coords.lng, false)}`
-            : "Passe o mouse sobre o globo"}
-        </p>
-        <div className={styles.configIcon}>
-          <Image
-            src="/img/config-icon.png"
-            alt="Configurações"
-            width={50}
-            height={50}
-            priority
-            draggable="false"
-            onClick={() => setSettingsOpen(!settingsOpen)}
-          />
-        </div>
-      </footer>
-
-      <SettingsPanel open={settingsOpen} setOpen={setSettingsOpen} />
-
-      <ZoomControl />
-    </div>
+    <HomeView
+      usuario={user ? { email: user.email } : null}
+      analise={analise}
+      erroAnalise={erro}
+    />
   );
 }
