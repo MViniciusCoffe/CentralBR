@@ -6,12 +6,20 @@
    from the project API settings.
 2. Copy `.env.example` to `.env.local` and fill in
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-   Each contributor creates their own `.env.local`; it is ignored by Git.
-3. Run the SQL in
-   [`supabase/migrations/20261130154208_connection_test.sql`](./supabase/migrations/20261130154208_connection_test.sql)
-   in the Supabase SQL Editor to create the read-only connection test table.
+   To run the IBGE seed, also set `SUPABASE_SERVICE_ROLE_KEY` to the project's
+   service-role secret. Keep this key only in the ignored `.env.local`; never
+   expose it in client-side code or commit it.
+3. In the Supabase SQL Editor, run `supabase/migrations/schema.sql` first. It
+   creates the tables and policies and seeds the 27 federative units. Run
+   `supabase/migrations/20261130154208_connection_test.sql` if you also want
+   the connection test table.
 4. Run `npm install` and `npm run dev`, then open
    `http://localhost:3000/supabase-test` to verify the server-side query.
+5. After applying the schema migration, run `npm run seed:ibge` to download
+   population, territorial area, and demographic density from the IBGE 2022
+   Census table 4714. The seed checks database `codigo_ibge` values against
+   each map `codigo_ibg` before upserting 81 values into Supabase.
 
-Only the anon/public key belongs in this app's environment file. Never add the
-`service_role` key to client-side code or commit it to the repository.
+Never add the `service_role` key to client-side code or commit it to the
+repository. It is read only by the local seed script from the ignored
+`.env.local` file.
