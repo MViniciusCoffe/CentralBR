@@ -1,13 +1,48 @@
+import { readFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 
 const YEAR = 2022;
 const AGGREGATE_ID = "4714";
 const SOURCE = `https://sidra.ibge.gov.br/tabela/${AGGREGATE_ID}`;
+const STATES_GEOJSON_URL = new URL(
+  "../public/data/brazil_states.json",
+  import.meta.url,
+);
 const INDICATORS = [
   { variableId: "93", slug: "populacao_residente" },
   { variableId: "6318", slug: "area_territorial" },
   { variableId: "614", slug: "densidade_demografica" },
 ];
+
+async function loadMapStateCodes() {
+  const mapData = JSON.parse(await readFile(STATES_GEOJSON_URL, "utf8"));
+  const geometries = mapData.objects?.brazil_states?.geometries;
+  if (!Array.isArray(geometries) || geometries.length !== 27) {
+    throw new Error(
+      "brazil_states.json precisa conter as geometrias das 27 UFs.",
+    );
+  }
+
+  const statesByIbgeCode = new Map();
+  for (const { properties } of geometries) {
+    const uf = properties?.sigla;
+    const code = String(properties?.codigo_ibg ?? "").trim();
+    if (
+      typeof uf !== "string" ||
+      !/^[A-Z]{2}$/.test(uf) ||
+      !/^\d{2}$/.test(code) ||
+      statesByIbgeCode.has(code)
+    ) {
+      throw new Error(
+        `UF ou codigo_ibg inválido/duplicado em brazil_states.json: ${uf} (${code}).`,
+      );
+    }
+
+    statesByIbgeCode.set(code, uf);
+  }
+
+  return statesByIbgeCode;
+}
 
 function requiredEnv(name) {
   const value = process.env[name];
@@ -100,6 +135,7 @@ function buildIndicatorRows(apiData, statesByIbgeCode) {
 }
 
 async function main() {
+  const statesByIbgeCode = await loadMapStateCodes();
   const supabase = createClient(
     requiredEnv("NEXT_PUBLIC_SUPABASE_URL"),
     requiredEnv("SUPABASE_SERVICE_ROLE_KEY"),
@@ -114,18 +150,26 @@ async function main() {
       `Não foi possível consultar estados no Supabase: ${statesError.message}`,
     );
   }
-  if (states?.length !== 27) {
+  if (states?.length !== statesByIbgeCode.size) {
     throw new Error(
       "A tabela estados precisa conter as 27 unidades federativas antes do seed.",
     );
   }
 
-  const statesByIbgeCode = new Map(
+  const databaseCodesByUf = new Map(
     states.map(({ uf, codigo_ibge }) => [
-      String(codigo_ibge).trim().padStart(2, "0"),
       uf,
+      String(codigo_ibge).trim().padStart(2, "0"),
     ]),
   );
+  for (const [code, uf] of statesByIbgeCode) {
+    if (databaseCodesByUf.get(uf) !== code) {
+      throw new Error(
+        `codigo_ibge do Supabase para ${uf} não corresponde ao codigo_ibg do mapa (${code}).`,
+      );
+    }
+  }
+
   const apiData = await fetchIbgeData();
   const { indicators, values } = buildIndicatorRows(apiData, statesByIbgeCode);
 
