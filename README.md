@@ -7,9 +7,11 @@
 2. Copy `.env.example` to `.env.local` and fill in
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
    Each contributor creates their own `.env.local`; it is ignored by Git.
-3. Run the SQL in
-   [`supabase/migrations/20261130154208_connection_test.sql`](./supabase/migrations/20261130154208_connection_test.sql)
-   in the Supabase SQL Editor to create the read-only connection test table.
+3. Run the SQL files in `supabase/migrations` in timestamp order in the
+   Supabase SQL Editor. The IBGE schema migration creates the state, indicator,
+   value, and saved-analysis tables, seeds the 27 federative units, and enables
+   row-level security. Indicator and value records can be imported in a
+   subsequent data-loading step.
 4. Run `npm install` and `npm run dev`, then open
    `http://localhost:3000/supabase-test` to verify the server-side query.
 
