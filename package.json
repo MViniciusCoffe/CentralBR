@@ -22,7 +22,8 @@
     "format:fix": "biome format --write .",
     "check": "biome check .",
     "check:fix": "biome check --write .",
-    "data:simplify": "bash scripts/simplify-data.sh"
+    "data:simplify": "bash scripts/simplify-data.sh",
+    "seed:ibge": "node --env-file=.env.local scripts/seed-ibge.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

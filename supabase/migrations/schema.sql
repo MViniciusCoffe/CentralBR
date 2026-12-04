@@ -97,6 +97,7 @@ alter table public.valores enable row level security;
 alter table public.analises enable row level security;
 
 grant select on public.estados, public.indicadores, public.valores to anon, authenticated;
+grant select on public.analises to anon;
 grant select, insert, update, delete on public.analises to authenticated;
 
 create policy "Public can read states"
