@@ -20,6 +20,15 @@
    Census table 4714. The seed checks database `codigo_ibge` values against
    each map `codigo_ibg` before upserting 81 values into Supabase.
 
+## Indicators API
+
+The server-side `GET /api/indicadores` endpoint reads from Supabase. Without
+query parameters, it returns the available indicators. Use
+`/api/indicadores?slug=populacao&ano=2022` to retrieve that indicator's values
+by federative unit; `ano` is optional and defaults to the indicator's year.
+The API uses the public anon key on the server and never uses the service-role
+key.
+
 Never add the `service_role` key to client-side code or commit it to the
 repository. It is read only by the local seed script from the ignored
 `.env.local` file.
