@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }) {
     <div className={styles.pagina}>
       <main className={styles.conteudo}>
         <div className={styles.cabecalho}>
-          <h1>Entrar</h1>
+          <h1>Acesse sua conta</h1>
           <Link href="/" className={styles.link}>
             Voltar ao globo
           </Link>

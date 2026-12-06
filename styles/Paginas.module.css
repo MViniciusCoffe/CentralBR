@@ -184,3 +184,31 @@
 .texto a {
   color: #8fb3ff;
 }
+
+/* Abas Entrar / Criar conta da página de login. */
+.abas {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid #2a2a40;
+}
+
+.aba,
+.abaAtiva {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: #b8b8d0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.aba:hover {
+  color: white;
+}
+
+.abaAtiva {
+  color: white;
+  border-bottom-color: #6a6aff;
+}
