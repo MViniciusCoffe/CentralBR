@@ -2,10 +2,10 @@
 
 ## Supabase local setup
 
-1. Create a Supabase project and copy its Project URL and anon/public API key
-   from the project API settings.
+1. Create a Supabase project and copy its Project URL and **publishable key**
+   (`sb_publishable_...`) from Project Settings → API Keys.
 2. Copy `.env.example` to `.env.local` and fill in
-   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
    Each contributor creates their own `.env.local`; it is ignored by Git.
 3. Also set `SUPABASE_DB_URL` in `.env.local` to the **Session pooler**
    connection string (Supabase dashboard → Connect), with your database
@@ -21,8 +21,8 @@
      applied, without running it. Use it only when that SQL was already run
      by hand in the SQL Editor (otherwise `db:push` fails with
      "relation already exists").
-5. To load the IBGE data, also set `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`
-   to the project's service-role secret and run `npm run seed:ibge`. It
+5. To load the IBGE data, also set `SUPABASE_SECRET_KEY` in `.env.local`
+   to a project **secret key** (`sb_secret_...`) and run `npm run seed:ibge`. It
    downloads population, territorial area, and demographic density from the
    IBGE 2022 Census table 4714, checks database `codigo_ibge` values against
    each map `codigo_ibg` and upserts 81 values into Supabase.
@@ -38,8 +38,7 @@ The server-side `GET /api/indicadores` endpoint reads from Supabase. Without
 query parameters, it returns the available indicators. Use
 `/api/indicadores?slug=populacao&ano=2022` to retrieve that indicator's values
 by federative unit; `ano` is optional and defaults to the indicator's year.
-The API uses the public anon key on the server and never uses the service-role
-key.
+The API uses the publishable key on the server and never uses the secret key.
 
 ## Saved analyses
 
@@ -56,6 +55,10 @@ key.
   signed-in user on the server before writing, so calling them while signed
   out writes nothing.
 
-Only the anon/public key belongs in the app's code. Never add the
-`service_role` key to client-side code or commit it to the repository; it is
-read only by the local seed script from the ignored `.env.local` file.
+Only the publishable key belongs in the app's code. The secret key bypasses
+Row Level Security: never use it in client-side code, never give it a
+`NEXT_PUBLIC_` prefix and never commit it. It is read only by the local seed
+script from the ignored `.env.local` file.
+
+The legacy `anon` and `service_role` JWT keys still work in their place, but
+Supabase is deprecating them in early 2027, so use the new keys.
