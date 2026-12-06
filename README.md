@@ -7,13 +7,20 @@
 2. Copy `.env.example` to `.env.local` and fill in
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
    Each contributor creates their own `.env.local`; it is ignored by Git.
-3. Run the SQL in
-   [`supabase/migrations/20261130154208_connection_test.sql`](./supabase/migrations/20261130154208_connection_test.sql)
-   in the Supabase SQL Editor to create the read-only connection test table.
-4. Run the SQL in
-   [`supabase/migrations/20261201120000_analises.sql`](./supabase/migrations/20261201120000_analises.sql)
-   the same way to create the `analises` table (saved analyses) with RLS.
-5. Run `npm install` and `npm run dev`, then open
+3. Also set `SUPABASE_DB_URL` in `.env.local` to the **Session pooler**
+   connection string (Supabase dashboard → Connect), with your database
+   password filled in. It is only used to run migrations, never by the app.
+4. Run `npm install` and `npm run db:push` to apply the migrations in
+   [`supabase/migrations/`](./supabase/migrations/) (connection test table and
+   the `analises` table with RLS). Other commands:
+   - `npm run db:status` lists local migrations and which are applied.
+   - `npm run db:push:dry` shows what `db:push` would apply.
+   - `npm run db:new <name>` creates a new empty migration file.
+   - `npm run db:repair -- <version> --yes` marks a migration as already
+     applied, without running it. Use it only when that SQL was already run
+     by hand in the SQL Editor (otherwise `db:push` fails with
+     "relation already exists").
+5. Run `npm run dev`, then open
    `http://localhost:3000/supabase-test` to verify the server-side query.
 
 Without `.env.local` the globe still works; login and saved analyses are

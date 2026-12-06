@@ -22,7 +22,12 @@
     "format:fix": "biome format --write .",
     "check": "biome check .",
     "check:fix": "biome check --write .",
-    "data:simplify": "bash scripts/simplify-data.sh"
+    "data:simplify": "bash scripts/simplify-data.sh",
+    "db:status": "node scripts/db.mjs status",
+    "db:push": "node scripts/db.mjs push",
+    "db:push:dry": "node scripts/db.mjs dry-run",
+    "db:new": "node scripts/db.mjs new",
+    "db:repair": "node scripts/db.mjs repair"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -38,6 +43,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
-    "mapshaper": "0.7.101"
+    "mapshaper": "0.7.101",
+    "supabase": "^3.5.0"
   }
 }

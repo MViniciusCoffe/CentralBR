@@ -12,7 +12,9 @@ async function carregarAnalise(supabase, id) {
 
   const { data, error } = await supabase
     .from("analises")
-    .select("id, titulo, descricao, nivel, indicador_x, ano")
+    .select(
+      "id, titulo, descricao, nivel, indicador_x, ano, camera_lat, camera_lng, camera_altitude",
+    )
     .eq("id", id)
     .maybeSingle();
 

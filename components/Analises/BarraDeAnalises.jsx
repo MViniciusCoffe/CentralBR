@@ -4,13 +4,18 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { criarAnalise } from "../../app/actions/analises";
 import { useMap } from "../../context/MapContext";
-import { DESCRICAO_MAX, nivelParaGlobo, TITULO_MAX } from "../../lib/analises";
+import {
+  cameraDaAnalise,
+  DESCRICAO_MAX,
+  nivelParaGlobo,
+  TITULO_MAX,
+} from "../../lib/analises";
 import styles from "./BarraDeAnalises.module.css";
 
 // Barra no topo do globo: salvar a configuração atual como análise (só para
 // quem está logado) e mostrar a análise aberta por /?analise=<id>.
 export function BarraDeAnalises({ usuario, analise, erroAnalise }) {
-  const { setMapLevel, setIndicador, setAno } = useMap();
+  const { setMapLevel, setIndicador, setAno, setCameraAlvo } = useMap();
   const [formAberto, setFormAberto] = useState(false);
   const [cartaoFechado, setCartaoFechado] = useState(false);
   const analiseAplicadaRef = useRef(null);
@@ -24,8 +29,10 @@ export function BarraDeAnalises({ usuario, analise, erroAnalise }) {
     setMapLevel(nivelParaGlobo(analise.nivel));
     setIndicador(analise.indicador_x);
     setAno(analise.ano);
+    const camera = cameraDaAnalise(analise);
+    if (camera) setCameraAlvo(camera);
     setCartaoFechado(false);
-  }, [analise, setMapLevel, setIndicador, setAno]);
+  }, [analise, setMapLevel, setIndicador, setAno, setCameraAlvo]);
 
   return (
     <div className={styles.barra}>
@@ -95,11 +102,23 @@ function FecharCartao({ onClick }) {
   );
 }
 
+// Leva a longitude para [-180, 180], o intervalo aceito pelo banco.
+function normalizarLng(lng) {
+  return ((((lng + 180) % 360) + 360) % 360) - 180;
+}
+
 function FormularioNovaAnalise({ onSalva }) {
-  const { mapLevel, indicador, ano } = useMap();
+  const { mapLevel, indicador, ano, globoRef } = useMap();
   const [salva, setSalva] = useState(null);
   const [estado, acao, pendente] = useActionState(
     async (_anterior, formData) => {
+      // A câmera muda o tempo todo (rotação, zoom): lida só no envio.
+      const camera = globoRef.current?.pointOfView();
+      if (camera) {
+        formData.set("camera_lat", camera.lat.toFixed(5));
+        formData.set("camera_lng", normalizarLng(camera.lng).toFixed(5));
+        formData.set("camera_altitude", camera.altitude.toFixed(4));
+      }
       const resultado = await criarAnalise(formData);
       if (resultado.ok) setSalva(resultado.id);
       // O React limpa o formulário após o envio; devolver o que foi digitado
@@ -163,6 +182,10 @@ function FormularioNovaAnalise({ onSalva }) {
         />
         Pública (qualquer pessoa com o link pode ver)
       </label>
+
+      {estado?.erros?.camera && (
+        <p className={styles.erro}>{estado.erros.camera}</p>
+      )}
 
       {estado?.erro && (
         <p className={styles.erro} role="alert">

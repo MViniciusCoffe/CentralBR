@@ -8,7 +8,7 @@ import { feature } from "topojson-client";
 import { useMap } from "../context/MapContext";
 
 export default function MyGlobe({ onCoordsChange }) {
-  const { mapLevel } = useMap();
+  const { mapLevel, globoRef, cameraAlvo, setCameraAlvo } = useMap();
   const globeRef = useRef();
   const hoveredRef = useRef(null);
   const prevHoveredRef = useRef(null);
@@ -98,6 +98,24 @@ export default function MyGlobe({ onCoordsChange }) {
       globeRef.current.pointOfView({ lat: -10, lng: -55, altitude: 2 }, 2000);
     }
   }, []);
+
+  // Expõe o globo no contexto para a barra de análises ler a câmera ao salvar.
+  useEffect(() => {
+    globoRef.current = globeRef.current;
+    return () => {
+      globoRef.current = null;
+    };
+  }, [globoRef]);
+
+  // Leva a câmera ao ponto de vista de uma análise aberta e para a rotação,
+  // senão o globo sairia do enquadramento salvo. Declarado depois da vista
+  // inicial: se os dois rodarem juntos, esta animação é a última e prevalece.
+  useEffect(() => {
+    if (!cameraAlvo || !globeRef.current) return;
+    globeRef.current.controls().autoRotate = false;
+    globeRef.current.pointOfView(cameraAlvo, 2000);
+    setCameraAlvo(null);
+  }, [cameraAlvo, setCameraAlvo]);
 
   useEffect(() => {
     if (!globeRef.current || typeof onCoordsChange !== "function") return;
