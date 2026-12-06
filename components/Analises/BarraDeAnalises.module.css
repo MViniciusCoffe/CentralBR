@@ -1,0 +1,141 @@
+.barra {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(26rem, calc(100% - 10rem));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.botao,
+.botaoSecundario {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 0.35rem;
+  color: white;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s ease-in-out;
+}
+
+.botao {
+  background-color: #2c2cac;
+}
+
+.botao:hover {
+  background-color: #1a1a7a;
+}
+
+.botaoSecundario {
+  background-color: rgba(42, 42, 64, 0.9);
+}
+
+.botaoSecundario:hover {
+  background-color: #3a3a55;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cartao {
+  width: 100%;
+  background-color: rgba(17, 17, 17, 0.92);
+  border: 1px solid #2a2a40;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 0 1rem black;
+}
+
+.cartaoTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.cartaoTopo h2 {
+  font-size: 1.1rem;
+}
+
+.descricao {
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+.fechar {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.fechar:hover {
+  opacity: 1;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo textarea {
+  padding: 0.5rem;
+  border-radius: 0.35rem;
+  border: 1px solid #3a3a55;
+  background-color: #050510;
+  color: white;
+  font: inherit;
+}
+
+.campo textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.campoMarcado {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.erro {
+  color: #ff8a8a;
+  font-size: 0.85rem;
+}
+
+.sucesso {
+  color: #9be89b;
+}
+
+.link {
+  color: #8fb3ff;
+  font-size: 0.9rem;
+}

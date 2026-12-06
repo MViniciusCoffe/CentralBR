@@ -23,12 +23,16 @@
     "check": "biome check .",
     "check:fix": "biome check --write .",
     "data:simplify": "bash scripts/simplify-data.sh",
+    "db:status": "node scripts/db.mjs status",
+    "db:push": "node scripts/db.mjs push",
+    "db:push:dry": "node scripts/db.mjs dry-run",
+    "db:new": "node scripts/db.mjs new",
+    "db:repair": "node scripts/db.mjs repair",
     "seed:ibge": "node --env-file=.env.local scripts/seed-ibge.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
-    "cookie": "^2.0.2",
     "d3-geo": "^3.1.1",
     "next": "^16.1.6",
     "react": "^19.2.4",
@@ -40,6 +44,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
-    "mapshaper": "0.7.101"
+    "mapshaper": "0.7.101",
+    "supabase": "^3.5.0"
   }
 }

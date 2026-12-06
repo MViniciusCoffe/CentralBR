@@ -1,3 +1,6 @@
+-- Estados, indicadores e valores do IBGE (issue #4). A tabela analises fica
+-- na migration 20261201120000_analises.sql (issue #12).
+
 create table public.estados (
   uf char(2) primary key,
   codigo_ibge char(2) not null unique,
@@ -26,37 +29,6 @@ create table public.valores (
 
 create index valores_indicador_ano_idx
   on public.valores (indicador_id, ano);
-
-create table public.analises (
-  id bigint generated always as identity primary key,
-  user_id uuid not null references auth.users (id) on delete cascade,
-  titulo text not null,
-  descricao text,
-  indicador_x text not null references public.indicadores (slug) on update cascade on delete restrict,
-  indicador_y text references public.indicadores (slug) on update cascade on delete restrict,
-  nivel text not null check (nivel in ('estados', 'regioes')),
-  publica boolean not null default false,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-create index analises_user_created_at_idx
-  on public.analises (user_id, created_at desc);
-
-create or replace function public.set_analises_updated_at()
-returns trigger
-language plpgsql
-as $$
-begin
-  new.updated_at = now();
-  return new;
-end;
-$$;
-
-create trigger analises_set_updated_at
-before update on public.analises
-for each row
-execute function public.set_analises_updated_at();
 
 insert into public.estados (uf, codigo_ibge, nome, regiao) values
   ('AC', '12', 'Acre', 'Norte'),
@@ -94,11 +66,8 @@ set codigo_ibge = excluded.codigo_ibge,
 alter table public.estados enable row level security;
 alter table public.indicadores enable row level security;
 alter table public.valores enable row level security;
-alter table public.analises enable row level security;
 
 grant select on public.estados, public.indicadores, public.valores to anon, authenticated;
-grant select on public.analises to anon;
-grant select, insert, update, delete on public.analises to authenticated;
 
 create policy "Public can read states"
   on public.estados for select
@@ -114,24 +83,3 @@ create policy "Public can read values"
   on public.valores for select
   to anon, authenticated
   using (true);
-
-create policy "Users can read public or own analyses"
-  on public.analises for select
-  to anon, authenticated
-  using (publica or auth.uid() = user_id);
-
-create policy "Users can create own analyses"
-  on public.analises for insert
-  to authenticated
-  with check (auth.uid() = user_id);
-
-create policy "Users can update own analyses"
-  on public.analises for update
-  to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
-
-create policy "Users can delete own analyses"
-  on public.analises for delete
-  to authenticated
-  using (auth.uid() = user_id);

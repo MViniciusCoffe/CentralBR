@@ -6,19 +6,31 @@
    from the project API settings.
 2. Copy `.env.example` to `.env.local` and fill in
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-   To run the IBGE seed, also set `SUPABASE_SERVICE_ROLE_KEY` to the project's
-   service-role secret. Keep this key only in the ignored `.env.local`; never
-   expose it in client-side code or commit it.
-3. In the Supabase SQL Editor, run `supabase/migrations/schema.sql` first. It
-   creates the tables and policies and seeds the 27 federative units. Run
-   `supabase/migrations/20261130154208_connection_test.sql` if you also want
-   the connection test table.
-4. Run `npm install` and `npm run dev`, then open
-   `http://localhost:3000/supabase-test` to verify the server-side query.
-5. After applying the schema migration, run `npm run seed:ibge` to download
-   population, territorial area, and demographic density from the IBGE 2022
-   Census table 4714. The seed checks database `codigo_ibge` values against
-   each map `codigo_ibg` before upserting 81 values into Supabase.
+   Each contributor creates their own `.env.local`; it is ignored by Git.
+3. Also set `SUPABASE_DB_URL` in `.env.local` to the **Session pooler**
+   connection string (Supabase dashboard → Connect), with your database
+   password filled in. It is only used to run migrations, never by the app.
+4. Run `npm install` and `npm run db:push` to apply the migrations in
+   [`supabase/migrations/`](./supabase/migrations/), in order: connection test
+   table, IBGE tables (`estados`, `indicadores`, `valores`, with the 27
+   federative units) and the `analises` table with RLS. Other commands:
+   - `npm run db:status` lists local migrations and which are applied.
+   - `npm run db:push:dry` shows what `db:push` would apply.
+   - `npm run db:new <name>` creates a new empty migration file.
+   - `npm run db:repair -- <version> --yes` marks a migration as already
+     applied, without running it. Use it only when that SQL was already run
+     by hand in the SQL Editor (otherwise `db:push` fails with
+     "relation already exists").
+5. To load the IBGE data, also set `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`
+   to the project's service-role secret and run `npm run seed:ibge`. It
+   downloads population, territorial area, and demographic density from the
+   IBGE 2022 Census table 4714, checks database `codigo_ibge` values against
+   each map `codigo_ibg` and upserts 81 values into Supabase.
+6. Run `npm run dev`, then open `http://localhost:3000/supabase-test` to
+   verify the server-side query.
+
+Without `.env.local` the globe still works; login and saved analyses are
+simply unavailable.
 
 ## Indicators API
 
@@ -29,6 +41,21 @@ by federative unit; `ano` is optional and defaults to the indicator's year.
 The API uses the public anon key on the server and never uses the service-role
 key.
 
-Never add the `service_role` key to client-side code or commit it to the
-repository. It is read only by the local seed script from the ignored
-`.env.local` file.
+## Saved analyses
+
+- `/login` signs in or creates an account (Supabase Auth, e-mail and password).
+  If "Confirm email" is enabled in Supabase (Authentication → Sign In / Providers),
+  new users must click the e-mail link before signing in.
+- Signed-in users see a "Salvar análise" button on the globe, which stores the
+  current map configuration with a title and description.
+- `/minhas-analises` lists, edits and deletes the user's analyses. It redirects
+  to `/login` when signed out.
+- `/?analise=<id>` opens an analysis on the globe. Private analyses only open
+  for their owner; public ones open for anyone with the link (enforced by RLS).
+- The Server Actions live in `app/actions/analises.js`. Each one checks the
+  signed-in user on the server before writing, so calling them while signed
+  out writes nothing.
+
+Only the anon/public key belongs in the app's code. Never add the
+`service_role` key to client-side code or commit it to the repository; it is
+read only by the local seed script from the ignored `.env.local` file.
