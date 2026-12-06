@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 const COLEGAS = [
   {
     nome: "Isaac Vilton Ribeiro",
@@ -73,7 +75,7 @@ export default function AuthorTab() {
       </ul>
 
       {COLEGAS.map(({ nome, github, contribuicao }) => (
-        <section key={github}>
+        <Fragment key={github}>
           <h3>{nome}</h3>
           <p>{contribuicao}</p>
           <ul>
@@ -88,7 +90,7 @@ export default function AuthorTab() {
               </a>
             </li>
           </ul>
-        </section>
+        </Fragment>
       ))}
     </>
   );

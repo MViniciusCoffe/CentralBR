@@ -142,7 +142,8 @@ export function Cabecalho() {
                   linkAtivo(pathname, "/minhas-analises") ? "page" : undefined
                 }
               >
-                Minhas análises
+                <span className={styles.rotuloLongo}>Minhas análises</span>
+                <span className={styles.rotuloCurto}>Análises</span>
               </Link>
               <span className={styles.email} title={usuario.email}>
                 {usuario.email}
