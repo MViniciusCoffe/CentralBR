@@ -11,8 +11,9 @@
    connection string (Supabase dashboard → Connect), with your database
    password filled in. It is only used to run migrations, never by the app.
 4. Run `npm install` and `npm run db:push` to apply the migrations in
-   [`supabase/migrations/`](./supabase/migrations/) (connection test table and
-   the `analises` table with RLS). Other commands:
+   [`supabase/migrations/`](./supabase/migrations/), in order: connection test
+   table, IBGE tables (`estados`, `indicadores`, `valores`, with the 27
+   federative units) and the `analises` table with RLS. Other commands:
    - `npm run db:status` lists local migrations and which are applied.
    - `npm run db:push:dry` shows what `db:push` would apply.
    - `npm run db:new <name>` creates a new empty migration file.
@@ -20,11 +21,25 @@
      applied, without running it. Use it only when that SQL was already run
      by hand in the SQL Editor (otherwise `db:push` fails with
      "relation already exists").
-5. Run `npm run dev`, then open
-   `http://localhost:3000/supabase-test` to verify the server-side query.
+5. To load the IBGE data, also set `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`
+   to the project's service-role secret and run `npm run seed:ibge`. It
+   downloads population, territorial area, and demographic density from the
+   IBGE 2022 Census table 4714, checks database `codigo_ibge` values against
+   each map `codigo_ibg` and upserts 81 values into Supabase.
+6. Run `npm run dev`, then open `http://localhost:3000/supabase-test` to
+   verify the server-side query.
 
 Without `.env.local` the globe still works; login and saved analyses are
 simply unavailable.
+
+## Indicators API
+
+The server-side `GET /api/indicadores` endpoint reads from Supabase. Without
+query parameters, it returns the available indicators. Use
+`/api/indicadores?slug=populacao&ano=2022` to retrieve that indicator's values
+by federative unit; `ano` is optional and defaults to the indicator's year.
+The API uses the public anon key on the server and never uses the service-role
+key.
 
 ## Saved analyses
 
@@ -41,5 +56,6 @@ simply unavailable.
   signed-in user on the server before writing, so calling them while signed
   out writes nothing.
 
-Only the anon/public key belongs in this app's environment file. Never add the
-`service_role` key to client-side code or commit it to the repository.
+Only the anon/public key belongs in the app's code. Never add the
+`service_role` key to client-side code or commit it to the repository; it is
+read only by the local seed script from the ignored `.env.local` file.

@@ -1,0 +1,123 @@
+import { createClient } from "@supabase/supabase-js";
+
+const SLUG_ALIASES = {
+  populacao: "populacao_residente",
+};
+
+function createSupabaseClient() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error(
+      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+    );
+  }
+
+  return createClient(supabaseUrl, supabaseAnonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+  const allowedParams = new Set(["slug", "ano"]);
+  const invalidParams = [...searchParams.keys()].filter(
+    (param) => !allowedParams.has(param),
+  );
+  const slugValues = searchParams.getAll("slug");
+  const yearValues = searchParams.getAll("ano");
+
+  if (
+    invalidParams.length > 0 ||
+    slugValues.length > 1 ||
+    yearValues.length > 1
+  ) {
+    return Response.json(
+      { error: "Parâmetros inválidos. Use apenas slug e ano, sem repeti-los." },
+      { status: 400 },
+    );
+  }
+
+  const slug = slugValues[0];
+  const yearParam = yearValues[0];
+
+  if ((yearParam !== undefined && slug === undefined) || slug === "") {
+    return Response.json(
+      { error: "Informe um slug válido; ano só pode ser usado com slug." },
+      { status: 400 },
+    );
+  }
+
+  let year;
+  if (yearParam !== undefined) {
+    year = Number(yearParam);
+    if (!/^\d{4}$/.test(yearParam) || year < 1872 || year > 9999) {
+      return Response.json(
+        { error: "Ano inválido. Informe um ano entre 1872 e 9999." },
+        { status: 400 },
+      );
+    }
+  }
+
+  try {
+    const supabase = createSupabaseClient();
+    const { data: indicators, error: indicatorsError } = await supabase
+      .from("indicadores")
+      .select("id,slug,nome,unidade,fonte,ano")
+      .order("nome");
+
+    if (indicatorsError) {
+      throw indicatorsError;
+    }
+
+    if (slug === undefined) {
+      return Response.json({ indicadores: indicators });
+    }
+
+    const databaseSlug = SLUG_ALIASES[slug] ?? slug;
+    const indicator = indicators.find(
+      ({ slug: itemSlug }) => itemSlug === databaseSlug,
+    );
+
+    if (!indicator) {
+      return Response.json(
+        { error: `Indicador '${slug}' não encontrado.` },
+        { status: 404 },
+      );
+    }
+
+    const selectedYear = year ?? indicator.ano;
+    const { data: rows, error: valuesError } = await supabase
+      .from("valores")
+      .select("uf,valor")
+      .eq("indicador_id", indicator.id)
+      .eq("ano", selectedYear)
+      .order("uf");
+
+    if (valuesError) {
+      throw valuesError;
+    }
+
+    const valores = Object.fromEntries(
+      rows.map(({ uf, valor }) => {
+        const numericValue = Number(valor);
+        if (!Number.isFinite(numericValue)) {
+          throw new Error(`Valor inválido para a UF ${uf}.`);
+        }
+        return [uf.trim(), numericValue];
+      }),
+    );
+
+    return Response.json({
+      indicador: { ...indicator, ano: selectedYear },
+      valores,
+    });
+  } catch (error) {
+    console.error("Failed to load indicators from Supabase:", error);
+    return Response.json(
+      { error: "Não foi possível consultar os indicadores." },
+      { status: 500 },
+    );
+  }
+}

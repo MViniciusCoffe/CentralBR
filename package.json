@@ -27,7 +27,8 @@
     "db:push": "node scripts/db.mjs push",
     "db:push:dry": "node scripts/db.mjs dry-run",
     "db:new": "node scripts/db.mjs new",
-    "db:repair": "node scripts/db.mjs repair"
+    "db:repair": "node scripts/db.mjs repair",
+    "seed:ibge": "node --env-file=.env.local scripts/seed-ibge.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
