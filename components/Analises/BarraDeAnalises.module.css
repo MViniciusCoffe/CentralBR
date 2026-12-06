@@ -1,7 +1,8 @@
 .barra {
   position: absolute;
-  top: 1rem;
+  top: calc(var(--topo-livre) + 0.75rem);
   left: 50%;
+  transition: top 0.3s ease-in-out;
   transform: translateX(-50%);
   width: min(26rem, calc(100% - 10rem));
   display: flex;

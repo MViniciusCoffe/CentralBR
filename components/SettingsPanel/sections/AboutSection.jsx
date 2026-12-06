@@ -9,7 +9,7 @@ import styles from "./Sections.module.css";
 
 const TABS = [
   { id: "project", label: "Projeto" },
-  { id: "author", label: "Autor" },
+  { id: "author", label: "Autores" },
   { id: "controls", label: "Controles" },
   { id: "sources", label: "Fontes" },
 ];

@@ -6,7 +6,7 @@ import styles from "../../styles/Paginas.module.css";
 import LoginForm from "./LoginForm";
 
 export const metadata = {
-  title: "Entrar · CentralBR",
+  title: "Entrar",
 };
 
 export default async function LoginPage({ searchParams }) {

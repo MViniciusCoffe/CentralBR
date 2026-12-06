@@ -13,7 +13,7 @@
 }
 
 .open {
-  top: 45%;
+  top: calc(45% + var(--topo-livre) / 2);
 }
 
 .topMenu {

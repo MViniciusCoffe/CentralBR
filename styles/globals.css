@@ -4,6 +4,17 @@
   box-sizing: border-box;
 }
 
+/* Altura do cabeçalho (issue #2) e espaço livre no topo da tela. Com a barra
+   recolhida no globo, sobra só o espaço da alça "Menu". */
+:root {
+  --altura-cabecalho: 3rem;
+  --topo-livre: var(--altura-cabecalho);
+}
+
+:root[data-cabecalho="recolhido"] {
+  --topo-livre: 1.75rem;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   overflow: hidden;
