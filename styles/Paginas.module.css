@@ -6,6 +6,8 @@
   background-color: #050510;
   color: white;
   padding: calc(var(--altura-cabecalho) + 2rem) 1rem 2rem;
+  /* Âncoras (ex.: /sobre#autor) param abaixo da barra fixa. */
+  scroll-padding-top: calc(var(--altura-cabecalho) + 1rem);
 }
 
 .conteudo {
