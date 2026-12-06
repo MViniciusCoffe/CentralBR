@@ -5,7 +5,7 @@
   overflow-y: auto;
   background-color: #050510;
   color: white;
-  padding: 2rem 1rem;
+  padding: calc(var(--altura-cabecalho) + 2rem) 1rem 2rem;
 }
 
 .conteudo {
@@ -159,4 +159,28 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+/* Texto corrido (ex.: página Sobre). */
+.texto h2 {
+  font-size: 1.35rem;
+}
+
+.texto h3 {
+  font-size: 1.05rem;
+  margin-top: 0.5rem;
+}
+
+.texto p,
+.texto li {
+  line-height: 1.55;
+  color: #dcdcec;
+}
+
+.texto ul {
+  padding-left: 1.5rem;
+}
+
+.texto a {
+  color: #8fb3ff;
 }

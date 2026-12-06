@@ -1,15 +1,13 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, supabaseConfigurado } from "../../lib/supabase/server";
 import styles from "../../styles/Paginas.module.css";
-import { sair } from "../actions/auth";
 import AnaliseItem from "./AnaliseItem";
 
 // Depende do usuário logado: nunca pode ser pré-renderizada no build.
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Minhas análises · CentralBR",
+  title: "Minhas análises",
 };
 
 const formatarData = new Intl.DateTimeFormat("pt-BR", {
@@ -51,17 +49,6 @@ export default async function MinhasAnalisesPage() {
       <main className={styles.conteudo}>
         <div className={styles.cabecalho}>
           <h1>Minhas análises</h1>
-          <div className={styles.acoes}>
-            <span className={styles.meta}>{user.email}</span>
-            <Link href="/" className={styles.link}>
-              Voltar ao globo
-            </Link>
-            <form action={sair}>
-              <button type="submit" className={styles.botaoSecundario}>
-                Sair
-              </button>
-            </form>
-          </div>
         </div>
 
         {error && (

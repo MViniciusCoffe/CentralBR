@@ -37,20 +37,16 @@ export function BarraDeAnalises({ usuario, analise, erroAnalise }) {
   return (
     <div className={styles.barra}>
       <div className={styles.acoes}>
+        {/* "Minhas análises" e "Sair" ficam no cabeçalho (issue #2). */}
         {usuario ? (
-          <>
-            <button
-              type="button"
-              className={styles.botao}
-              onClick={() => setFormAberto(!formAberto)}
-              aria-expanded={formAberto}
-            >
-              Salvar análise
-            </button>
-            <Link href="/minhas-analises" className={styles.botaoSecundario}>
-              Minhas análises
-            </Link>
-          </>
+          <button
+            type="button"
+            className={styles.botao}
+            onClick={() => setFormAberto(!formAberto)}
+            aria-expanded={formAberto}
+          >
+            Salvar análise
+          </button>
         ) : (
           <Link
             href="/login?next=/minhas-analises"

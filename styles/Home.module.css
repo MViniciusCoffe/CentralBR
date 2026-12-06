@@ -35,7 +35,7 @@
 .windRose {
   position: absolute;
   background-color: transparent;
-  top: 1%;
+  top: calc(var(--topo-livre) + 0.5rem);
   right: 1%;
   filter: drop-shadow(0 0 1rem black) opacity(100%);
   transition: all 1s ease-in-out;
