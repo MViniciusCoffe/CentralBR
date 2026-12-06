@@ -27,7 +27,11 @@ export default function SobrePage() {
           <h1>Sobre</h1>
         </div>
         {SECOES.map(({ id, Conteudo }) => (
-          <section key={id} id={id} className={`${styles.cartao} ${styles.texto}`}>
+          <section
+            key={id}
+            id={id}
+            className={`${styles.cartao} ${styles.texto}`}
+          >
             <Conteudo />
           </section>
         ))}

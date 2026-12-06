@@ -1,13 +1,35 @@
+const COLEGAS = [
+  {
+    nome: "Isaac Vilton Ribeiro",
+    github: "Isaac-Ribeiro",
+    contribuicao:
+      "Migrou o projeto para o App Router, configurou o Supabase, modelou o banco com os dados do IBGE e criou a API própria de indicadores (/api/indicadores).",
+  },
+  {
+    nome: "Ícaro Nonato de Freitas",
+    github: "Icaro-Nonato",
+    contribuicao:
+      "Implementou a autenticação com Supabase Auth (cadastro, login e logout), a página restrita /minhas-analises e o CRUD de análises salvas com Server Actions.",
+  },
+];
+
 export default function AuthorTab() {
   return (
     <>
-      <h2>Sobre o Autor</h2>
+      <h2>Sobre os Autores</h2>
 
       <p>
-        Meu nome é Marcus Vinícius e sou desenvolvedor interessado em
-        tecnologia, programação e análise de dados. Tenho grande interesse em
-        projetos que combinam visualização de dados, desenvolvimento web e
-        exploração de informações públicas de forma interativa.
+        O CentralBR foi desenvolvido em equipe, como projeto de disciplina, por
+        Marcus Vinícius, Isaac Vilton Ribeiro e Ícaro Nonato de Freitas.
+      </p>
+
+      <h3>Marcus Vinícius</h3>
+
+      <p>
+        Sou desenvolvedor interessado em tecnologia, programação e análise de
+        dados. Tenho grande interesse em projetos que combinam visualização de
+        dados, desenvolvimento web e exploração de informações públicas de forma
+        interativa.
       </p>
 
       <p>
@@ -23,8 +45,6 @@ export default function AuthorTab() {
         geografia computacional e ferramentas que permitam compreender melhor
         padrões sociais e econômicos através da tecnologia.
       </p>
-
-      <h3>Links</h3>
 
       <ul>
         <li>
@@ -49,16 +69,27 @@ export default function AuthorTab() {
           </a>
         </li>
 
-        <li>
-          Portfólio:{" Em Criação..."}
-          {/* <a
-            href="https://seusite.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            https://seusite.com </a> */}
-        </li>
+        <li>Portfólio: Em Criação...</li>
       </ul>
+
+      {COLEGAS.map(({ nome, github, contribuicao }) => (
+        <section key={github}>
+          <h3>{nome}</h3>
+          <p>{contribuicao}</p>
+          <ul>
+            <li>
+              GitHub:{" "}
+              <a
+                href={`https://github.com/${github}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://github.com/{github}
+              </a>
+            </li>
+          </ul>
+        </section>
+      ))}
     </>
   );
 }
