@@ -1,7 +1,8 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { sair as sairNoServidor } from "../../app/actions/auth";
 import { createClient } from "../../lib/supabase/client";
 
 function clienteOuNulo() {
@@ -23,7 +24,6 @@ function clienteOuNulo() {
 export function useUsuario() {
   const supabase = useMemo(clienteOuNulo, []);
   const pathname = usePathname();
-  const router = useRouter();
   const [usuario, setUsuario] = useState(undefined);
 
   // O login acontece numa Server Action, que grava o cookie e redireciona.
@@ -51,14 +51,13 @@ export function useUsuario() {
     return () => subscription.unsubscribe();
   }, [supabase]);
 
-  // Sair no navegador dispara onAuthStateChange; o refresh faz as páginas do
-  // servidor (ex.: botão "Salvar análise" do globo) se atualizarem também.
+  // Sair é a Server Action de auth (issue #10): ela encerra a sessão, apaga
+  // os cookies e redireciona para o globo. O menu troca para "Entrar" na hora,
+  // sem esperar a navegação.
   const sair = useCallback(async () => {
-    if (!supabase) return;
-    await supabase.auth.signOut();
-    router.push("/");
-    router.refresh();
-  }, [supabase, router]);
+    setUsuario(null);
+    await sairNoServidor();
+  }, []);
 
   return { usuario, sair };
 }
