@@ -64,6 +64,7 @@
 }
 
 .campo input,
+.campo select,
 .campo textarea {
   padding: 0.6rem;
   border-radius: 0.35rem;
@@ -213,4 +214,76 @@
 .abaAtiva {
   color: white;
   border-bottom-color: #6a6aff;
+}
+
+/* Lista de estados (/estados). */
+.filtros {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.filtros .campo {
+  flex: 1 1 10rem;
+}
+
+.tabelaRolavel {
+  overflow-x: auto;
+  border: 1px solid #2a2a40;
+  border-radius: 0.5rem;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #111;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #2a2a40;
+}
+
+.tabela thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b8b8d0;
+  background-color: #16162a;
+}
+
+.tabela tbody th {
+  font-weight: 500;
+}
+
+.tabela tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.tabela tbody tr:hover {
+  background-color: #16162a;
+}
+
+.tabela .numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.silhueta {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  fill: #8fb3ff;
+}
+
+.somenteLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
