@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { silhuetaDoEstado, TAMANHO_SILHUETA } from "../../lib/silhuetas";
 import { createClient, supabaseConfigurado } from "../../lib/supabase/server";
@@ -151,9 +152,10 @@ export default async function EstadosPage({ searchParams }) {
 
   return (
     <>
-      {/* Formulário GET: o próprio navegador monta ?regiao=&ordem=&busca=,
-          sem JavaScript no cliente. */}
-      <form className={`${styles.cartao} ${styles.filtros}`} method="get">
+      <Form
+        action="/estados"
+        className={`${styles.cartao} ${styles.filtros}`}
+      >
         <label className={styles.campo}>
           Região
           <select name="regiao" defaultValue={regiaoValida}>
@@ -195,7 +197,7 @@ export default async function EstadosPage({ searchParams }) {
             </Link>
           )}
         </div>
-      </form>
+      </Form>
 
       <p className={styles.meta} aria-live="polite">
         {estados.length === 1
