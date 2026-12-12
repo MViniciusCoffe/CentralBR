@@ -4,8 +4,10 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import { BarraDeAnalises } from "../components/Analises/BarraDeAnalises";
+import { CardEstado } from "../components/CardEstado/CardEstado";
 import { SettingsPanel } from "../components/SettingsPanel/SettingsPanel";
 import { ZoomControl } from "../components/ZoomControl";
+import { useMap } from "../context/MapContext";
 import styles from "../styles/Home.module.css";
 
 const Globe = dynamic(() => import("../components/Globe"), {
@@ -30,6 +32,8 @@ const Globe = dynamic(() => import("../components/Globe"), {
 export default function HomeView({ usuario, analise, erroAnalise }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [coords, setCoords] = useState(null);
+  const [estadoSelecionado, setEstadoSelecionado] = useState(null);
+  const { mapLevel } = useMap();
 
   function formatCoordToDegree(value, isLat) {
     const abs = Math.abs(value);
@@ -46,7 +50,10 @@ export default function HomeView({ usuario, analise, erroAnalise }) {
     <div className={styles.container}>
       <main className={styles.main}>
         <div className={styles.globoWrapper}>
-          <Globe onCoordsChange={setCoords} />
+          <Globe
+            onCoordsChange={setCoords}
+            onEstadoClick={setEstadoSelecionado}
+          />
         </div>
         <div className={styles.windRose}>
           <Image
@@ -83,6 +90,12 @@ export default function HomeView({ usuario, analise, erroAnalise }) {
       <SettingsPanel open={settingsOpen} setOpen={setSettingsOpen} />
 
       <ZoomControl />
+
+      {/* No nível de regiões não há estado selecionado. */}
+      <CardEstado
+        estado={mapLevel === "states" ? estadoSelecionado : null}
+        onFechar={() => setEstadoSelecionado(null)}
+      />
 
       <BarraDeAnalises
         usuario={usuario}

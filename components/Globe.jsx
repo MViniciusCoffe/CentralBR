@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { feature } from "topojson-client";
 import { useMap } from "../context/MapContext";
 
-export default function MyGlobe({ onCoordsChange }) {
+export default function MyGlobe({ onCoordsChange, onEstadoClick }) {
   const { mapLevel, globoRef, cameraAlvo, setCameraAlvo } = useMap();
   const globeRef = useRef();
   const hoveredRef = useRef(null);
@@ -201,6 +201,14 @@ export default function MyGlobe({ onCoordsChange }) {
       polygonCapCurvatureResolution={10}
       onPolygonClick={(d) => {
         if (!d) return;
+
+        // Só estados do Brasil têm sigla; regiões e países fecham o card.
+        const { sigla, name } = d.properties;
+        onEstadoClick?.(
+          d.properties.isBrazilState && sigla
+            ? { uf: sigla, nome: name }
+            : null,
+        );
 
         const [lng, lat] = geoCentroid(d);
         const area = geoArea(d);

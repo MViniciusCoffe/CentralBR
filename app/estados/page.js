@@ -1,16 +1,8 @@
 import Link from "next/link";
 import { silhuetaDoEstado, TAMANHO_SILHUETA } from "../../lib/silhuetas";
 import { createClient, supabaseConfigurado } from "../../lib/supabase/server";
+import { REGIOES } from "../../lib/ufs";
 import styles from "../../styles/Paginas.module.css";
-
-// Siglas aceitas em ?regiao=, no formato que a tabela estados guarda.
-const REGIOES = {
-  N: "Norte",
-  NE: "Nordeste",
-  CO: "Centro-Oeste",
-  SE: "Sudeste",
-  S: "Sul",
-};
 
 // Valores aceitos em ?ordem=. Indicadores vêm em ordem decrescente (maior
 // primeiro); o nome, em ordem alfabética.
@@ -241,7 +233,10 @@ export default async function EstadosPage({ searchParams }) {
                     </svg>
                   </td>
                   <th scope="row">
-                    {nome} <span className={styles.selo}>{uf}</span>
+                    <Link href={`/estado/${uf}`} className={styles.link}>
+                      {nome}
+                    </Link>{" "}
+                    <span className={styles.selo}>{uf}</span>
                   </th>
                   <td>{nomeRegiao}</td>
                   {COLUNAS.map(({ slug }) => (

@@ -18,7 +18,10 @@ const ZONA_DO_TOPO = 16;
 const ATRASO_PARA_RECOLHER = 1200;
 
 function linkAtivo(pathname, href) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  if (href === "/") return pathname === "/";
+  // A página de um estado (/estado/RN) faz parte da seção Estados.
+  if (href === "/estados") return /^\/estados?(\/|$)/.test(pathname);
+  return pathname.startsWith(href);
 }
 
 // Cabeçalho comum a todas as páginas (issue #2). Na tela do globo ele fica
