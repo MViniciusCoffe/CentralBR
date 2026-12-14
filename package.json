@@ -28,7 +28,8 @@
     "db:push:dry": "node scripts/db.mjs dry-run",
     "db:new": "node scripts/db.mjs new",
     "db:repair": "node scripts/db.mjs repair",
-    "seed:ibge": "node --env-file=.env.local scripts/seed-ibge.mjs"
+    "seed:ibge": "node --env-file=.env.local scripts/seed-ibge.mjs",
+    "apresentacao": "node --env-file-if-exists=.env.local scripts/apresentacao.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -48,6 +49,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
     "mapshaper": "0.7.101",
+    "playwright": "^1.65.1",
     "supabase": "^3.5.0"
   }
 }
