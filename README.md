@@ -1,5 +1,11 @@
 # CentralBR
 
+Site em produção: **https://central-br.vercel.app**
+
+Globo 3D com dados do IBGE por estado: página de cada estado, mapa coroplético por indicador, API própria e análises salvas por usuário (Next.js App Router + Supabase).
+
+Integrantes: Marcus Vinícius, Isaac Vilton Ribeiro e Ícaro Nonato de Freitas.
+
 ## Supabase local setup
 
 1. Create a Supabase project and copy its Project URL and **publishable key**
