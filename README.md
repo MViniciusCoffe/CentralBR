@@ -64,3 +64,11 @@ script from the ignored `.env.local` file.
 
 The legacy `anon` and `service_role` JWT keys still work in their place, but
 Supabase is deprecating them in early 2027, so use the new keys.
+
+## Interações com IA (prompts)
+
+Os prompts que cada integrante usou com IA durante o projeto estão na raiz:
+
+- [prompts_marcus.md](./prompts_marcus.md): Marcus Vinícius, por conversa e data
+- [prompts_icaro.md](./prompts_icaro.md): Ícaro Nonato, por issue (#5, #9 e #8)
+- `prompts_isaac.md`: Isaac Ribeiro (a adicionar)
