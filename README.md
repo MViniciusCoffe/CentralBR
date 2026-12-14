@@ -71,6 +71,41 @@ script from the ignored `.env.local` file.
 The legacy `anon` and `service_role` JWT keys still work in their place, but
 Supabase is deprecating them in early 2027, so use the new keys.
 
+## Roteiro da apresentação
+
+`scripts/apresentacao.mjs` abre o site num navegador e percorre, com legendas
+na tela, tudo o que as receitas 13–21 e os requisitos pedem: globo e zoom,
+layout e links, `/estados` com filtros e `next/form`, `/estado/[uf]`, a API,
+o mapa coroplético, login, página restrita e o CRUD de análises. Cada item é
+conferido e o resultado aparece no terminal (`30/30 verificações passaram`).
+A análise criada no teste é excluída no fim.
+
+Na primeira vez, instale o navegador do Playwright:
+
+```bash
+npx playwright install chromium
+```
+
+Para o roteiro entrar sozinho, crie uma conta de demonstração no site e
+coloque-a no `.env.local` (fica fora do git):
+
+```
+APRESENTACAO_EMAIL=demo@exemplo.com
+APRESENTACAO_SENHA=...
+```
+
+Sem essas variáveis, o roteiro para no login e espera você entrar na janela,
+sem limite de tempo.
+
+| Comando                                               | O que faz                                                               |
+| ----------------------------------------------------- | ----------------------------------------------------------------------- |
+| `npm run apresentacao`                                | Roda na produção (https://central-br.vercel.app)                        |
+| `npm run apresentacao -- --passo`                     | Espera Enter no terminal antes de cada seção                            |
+| `npm run apresentacao -- --gravar`                    | Grava um vídeo `.webm` em `gravacoes/`, sem precisar de captura de tela |
+| `npm run apresentacao -- --url http://localhost:3000` | Roda em outro endereço, como o `npm run dev`                            |
+
+As opções podem ser combinadas: `npm run apresentacao -- --passo --gravar`.
+
 ## Interações com IA (prompts)
 
 Os prompts que cada integrante usou com IA durante o projeto estão na raiz:
