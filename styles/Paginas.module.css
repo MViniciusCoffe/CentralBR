@@ -1,0 +1,351 @@
+/* Páginas de conteúdo (login, minhas análises), no tema escuro do globo.
+   O body tem overflow: hidden por causa do globo, então a página rola aqui. */
+.pagina {
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #050510;
+  color: white;
+  padding: calc(var(--altura-cabecalho) + 2rem) 1rem 2rem;
+  /* Âncoras (ex.: /sobre#autor) param abaixo da barra fixa. */
+  scroll-padding-top: calc(var(--altura-cabecalho) + 1rem);
+}
+
+.conteudo {
+  max-width: 48rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cabecalho h1 {
+  font-size: 1.75rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.link {
+  color: #8fb3ff;
+}
+
+.cartao {
+  background-color: #111;
+  border: 1px solid #2a2a40;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 0.6rem;
+  border-radius: 0.35rem;
+  border: 1px solid #3a3a55;
+  background-color: #050510;
+  color: white;
+  font: inherit;
+}
+
+.campo textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.campoMarcado {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.botao,
+.botaoSecundario,
+.botaoPerigo {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 0.35rem;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s ease-in-out;
+}
+
+.botao {
+  background-color: #2c2cac;
+}
+
+.botao:hover {
+  background-color: #1a1a7a;
+}
+
+.botaoSecundario {
+  background-color: #2a2a40;
+}
+
+.botaoSecundario:hover {
+  background-color: #3a3a55;
+}
+
+.botaoPerigo {
+  background-color: #a32626;
+}
+
+.botaoPerigo:hover {
+  background-color: #7a1a1a;
+}
+
+.botao:disabled,
+.botaoSecundario:disabled,
+.botaoPerigo:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.erro {
+  color: #ff8a8a;
+  font-size: 0.9rem;
+}
+
+.aviso {
+  color: #9be89b;
+  font-size: 0.9rem;
+}
+
+.meta {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.selo {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  background-color: #2a2a40;
+}
+
+.descricao {
+  white-space: pre-wrap;
+  opacity: 0.9;
+}
+
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Texto corrido (ex.: página Sobre). */
+.texto h2 {
+  font-size: 1.35rem;
+}
+
+.texto h3 {
+  font-size: 1.05rem;
+  margin-top: 0.5rem;
+}
+
+.texto p,
+.texto li {
+  line-height: 1.55;
+  color: #dcdcec;
+}
+
+.texto ul {
+  padding-left: 1.5rem;
+}
+
+.texto a {
+  color: #8fb3ff;
+}
+
+/* Abas Entrar / Criar conta da página de login. */
+.abas {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid #2a2a40;
+}
+
+.aba,
+.abaAtiva {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: #b8b8d0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.aba:hover {
+  color: white;
+}
+
+.abaAtiva {
+  color: white;
+  border-bottom-color: #6a6aff;
+}
+
+/* Lista de estados (/estados). */
+.filtros {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.filtros .campo {
+  flex: 1 1 10rem;
+}
+
+.tabelaRolavel {
+  overflow-x: auto;
+  border: 1px solid #2a2a40;
+  border-radius: 0.5rem;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #111;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #2a2a40;
+}
+
+.tabela thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b8b8d0;
+  background-color: #16162a;
+}
+
+.tabela tbody th {
+  font-weight: 500;
+}
+
+.tabela tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.tabela tbody tr:hover {
+  background-color: #16162a;
+}
+
+.tabela .numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.silhueta {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  fill: #8fb3ff;
+}
+
+.somenteLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Página de um estado (/estado/[uf]). */
+.estado {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.bandeira {
+  width: 15rem;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 7;
+  /* As bandeiras não têm todas a mesma proporção (10:7, 3:2...): cabem na
+     caixa sem distorcer, e a sombra segue o contorno da própria bandeira. */
+  object-fit: contain;
+  filter: drop-shadow(0 0 1px #6a6a8a);
+}
+
+.estadoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.estadoInfo h1 {
+  font-size: 1.75rem;
+}
+
+.cartao h2 {
+  font-size: 1.2rem;
+}
+
+/* loading.js de /estado/[uf]. */
+.carregando {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0.8;
+}
+
+.girando {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid #2a2a40;
+  border-top-color: #8fb3ff;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .girando {
+    animation-duration: 3s;
+  }
+}

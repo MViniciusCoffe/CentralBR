@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import AuthorTab from "./aboutTabs/AuthorTab";
 import ControlsTab from "./aboutTabs/ControlsTab";
@@ -7,7 +9,7 @@ import styles from "./Sections.module.css";
 
 const TABS = [
   { id: "project", label: "Projeto" },
-  { id: "author", label: "Autor" },
+  { id: "author", label: "Autores" },
   { id: "controls", label: "Controles" },
   { id: "sources", label: "Fontes" },
 ];

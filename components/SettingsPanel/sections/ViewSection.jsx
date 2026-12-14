@@ -1,15 +1,19 @@
+"use client";
+
 import { useState } from "react";
 import styles from "./Sections.module.css";
 
+import IndicadorTab from "./viewTabs/IndicadorTab";
 import MapTab from "./viewTabs/MapTab";
 import StyleTab from "./viewTabs/StyleTab";
 
 const TABS = [
   { id: "map", label: "Mapa" },
+  { id: "indicador", label: "Indicador" },
   { id: "style", label: "Estilo" },
 ];
 
-export default function ViewSection() {
+export default function ViewSection({ indicadorProps }) {
   const [tab, setTab] = useState("map");
 
   return (
@@ -32,6 +36,7 @@ export default function ViewSection() {
       </div>
       <div className={styles.menuContent}>
         {tab === "map" && <MapTab />}
+        {tab === "indicador" && <IndicadorTab {...indicadorProps} />}
         {tab === "style" && <StyleTab />}
       </div>
     </>

@@ -7,10 +7,11 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!public/data", "!data"]
+    "includes": ["**", "!public/data", "!data", "!public/img/bandeiras"]
   },
   "formatter": {
     "enabled": true,
+    "lineEnding": "lf",
     "indentStyle": "space",
     "indentWidth": 2
   },

@@ -1,3 +1,45 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.campo select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #333366;
+  border-radius: 4px;
+  background-color: #111122;
+  color: white;
+  font: inherit;
+}
+
+.botao {
+  padding: 0.5rem;
+  border: 1px solid #3498db;
+  border-radius: 4px;
+  background-color: #1f4e79;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.erro {
+  color: #ff8a80;
+  font-size: 0.85rem;
+}
+
 .optionGroup {
   display: flex;
   flex-direction: column;
