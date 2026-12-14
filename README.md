@@ -71,4 +71,4 @@ Os prompts que cada integrante usou com IA durante o projeto estão na raiz:
 
 - [prompts_marcus.md](./prompts_marcus.md): Marcus Vinícius, por conversa e data
 - [prompts_icaro.md](./prompts_icaro.md): Ícaro Nonato, por issue (#5, #9 e #8)
-- `prompts_isaac.md`: Isaac Ribeiro (a adicionar)
+- [prompts_isaac.md](./prompts_isaac.md): Isaac Ribeiro, por issue (#1, #3, #4 e #7)
