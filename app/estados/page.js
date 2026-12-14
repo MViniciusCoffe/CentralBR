@@ -152,10 +152,7 @@ export default async function EstadosPage({ searchParams }) {
 
   return (
     <>
-      <Form
-        action="/estados"
-        className={`${styles.cartao} ${styles.filtros}`}
-      >
+      <Form action="/estados" className={`${styles.cartao} ${styles.filtros}`}>
         <label className={styles.campo}>
           Região
           <select name="regiao" defaultValue={regiaoValida}>
