@@ -3,3 +3,6 @@
 .env.local
 # Cache da CLI do Supabase
 supabase/.temp/
+
+# Vídeos do roteiro da apresentação (npm run apresentacao -- --gravar)
+gravacoes/
