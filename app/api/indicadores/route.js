@@ -89,30 +89,41 @@ export async function GET(request) {
     }
 
     const selectedYear = year ?? indicator.ano;
-    const { data: rows, error: valuesError } = await supabase
+    // Sem ano, busca todos os anos: além dos valores do ano padrão, a resposta
+    // traz "registros" com cada ano, para o cliente escolher o mais recente.
+    let query = supabase
       .from("valores")
-      .select("uf,valor")
-      .eq("indicador_id", indicator.id)
-      .eq("ano", selectedYear)
+      .select("uf,ano,valor")
+      .eq("indicador_id", indicator.id);
+    if (year !== undefined) {
+      query = query.eq("ano", year);
+    }
+    const { data: rows, error: valuesError } = await query
+      .order("ano")
       .order("uf");
 
     if (valuesError) {
       throw valuesError;
     }
 
+    const registros = rows.map(({ uf, ano, valor }) => {
+      const numericValue = Number(valor);
+      if (!Number.isFinite(numericValue)) {
+        throw new Error(`Valor inválido para a UF ${uf} em ${ano}.`);
+      }
+      return { uf: uf.trim(), ano, valor: numericValue };
+    });
+
     const valores = Object.fromEntries(
-      rows.map(({ uf, valor }) => {
-        const numericValue = Number(valor);
-        if (!Number.isFinite(numericValue)) {
-          throw new Error(`Valor inválido para a UF ${uf}.`);
-        }
-        return [uf.trim(), numericValue];
-      }),
+      registros
+        .filter(({ ano }) => ano === selectedYear)
+        .map(({ uf, valor }) => [uf, valor]),
     );
 
     return Response.json({
       indicador: { ...indicator, ano: selectedYear },
       valores,
+      ...(year === undefined && { registros }),
     });
   } catch (error) {
     console.error("Failed to load indicators from Supabase:", error);

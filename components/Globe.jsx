@@ -1,13 +1,51 @@
 "use client";
 
+import { color } from "d3-color";
 import { geoArea, geoCentroid } from "d3-geo";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Globe from "react-globe.gl";
 import * as THREE from "three";
 import { feature } from "topojson-client";
 import { useMap } from "../context/MapContext";
+import {
+  ALTITUDE_BASE,
+  criarEscalaAltitude,
+  criarEscalaCor,
+  formatarValor,
+} from "../lib/escalaIndicador";
 
-export default function MyGlobe({ onCoordsChange, onEstadoClick }) {
+function escaparHtml(texto) {
+  return String(texto).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+}
+
+// Nome do polígono: estados e países usam "name"; regiões, "NM_REGIA".
+function nomeDoPoligono(d) {
+  return d.properties.name ?? d.properties.NM_REGIA ?? "";
+}
+
+// Parede dos polígonos sem valor (países, regiões, estados sem indicador).
+const COR_PAREDE_PADRAO = "rgba(0,0,0,0.05)";
+
+// Valor de um indicador para o polígono, ou undefined se não for estado
+// (países e regiões não têm "sigla").
+function valorDe(d, mapa) {
+  return d.properties.isBrazilState ? mapa?.[d.properties.sigla] : undefined;
+}
+
+export default function MyGlobe({
+  onCoordsChange,
+  onEstadoClick,
+  indicador,
+  valores,
+  indicadorAltura,
+  valoresAltura,
+}) {
   const { mapLevel, globoRef, cameraAlvo, setCameraAlvo } = useMap();
   const globeRef = useRef();
   const hoveredRef = useRef(null);
@@ -18,11 +56,66 @@ export default function MyGlobe({ onCoordsChange, onEstadoClick }) {
   const [worldFeatures, setWorldFeatures] = useState([]);
   const [brazilFeatures, setBrazilFeatures] = useState([]);
 
+  const escalaCor = useMemo(() => criarEscalaCor(valores), [valores]);
+  const escalaAltitude = useMemo(
+    () => criarEscalaAltitude(valoresAltura),
+    [valoresAltura],
+  );
+
   const getPolygonCapColor = (d) => {
-    return d === hoveredRef.current
-      ? d.properties.hoverColor
-      : d.properties.baseColor;
+    const hovered = d === hoveredRef.current;
+    const valor = valorDe(d, valores);
+    if (escalaCor && valor !== undefined) {
+      const cor = color(escalaCor(valor));
+      return (hovered ? cor.brighter(0.7) : cor).formatRgb();
+    }
+    return hovered ? d.properties.hoverColor : d.properties.baseColor;
   };
+
+  // A tampa fica acima do globo (ALTITUDE_BASE, ou mais com o indicador de
+  // altura). Com paredes quase transparentes, ela parecia uma cópia do estado
+  // flutuando sobre o contorno do Brasil na textura. Paredes da cor do estado
+  // (um pouco mais escuras) ligam a tampa à superfície: um bloco só.
+  const getPolygonSideColor = useCallback(
+    (d) => {
+      const valor = valorDe(d, valores);
+      return escalaCor && valor !== undefined
+        ? color(escalaCor(valor)).darker(0.7).formatRgb()
+        : COR_PAREDE_PADRAO;
+    },
+    [escalaCor, valores],
+  );
+
+  // Estáveis entre renders (o hover re-renderiza o globo a cada movimento):
+  // só mudam quando chegam outros valores, evitando refazer a geometria.
+  const getPolygonAltitude = useCallback(
+    (d) => {
+      const valor = valorDe(d, valoresAltura);
+      return escalaAltitude && valor !== undefined
+        ? escalaAltitude(valor)
+        : ALTITUDE_BASE;
+    },
+    [escalaAltitude, valoresAltura],
+  );
+
+  const getPolygonLabel = useCallback(
+    (d) => {
+      const linhas = [`<b>${escaparHtml(nomeDoPoligono(d))}</b>`];
+      for (const [info, mapa] of [
+        [indicador, valores],
+        [indicadorAltura, valoresAltura],
+      ]) {
+        const valor = valorDe(d, mapa);
+        if (info && valor !== undefined) {
+          linhas.push(
+            `${escaparHtml(info.nome)} (${info.ano}): ${escaparHtml(formatarValor(valor, info.unidade))}`,
+          );
+        }
+      }
+      return `<div style="background:rgba(10,10,30,.85);padding:4px 8px;border-radius:4px;font-size:13px">${linhas.join("<br>")}</div>`;
+    },
+    [indicador, valores, indicadorAltura, valoresAltura],
+  );
 
   const path =
     mapLevel === "regions"
@@ -192,10 +285,11 @@ export default function MyGlobe({ onCoordsChange, onEstadoClick }) {
         setRenderTrigger((v) => v + 1);
       }}
       polygonCapColor={getPolygonCapColor}
-      polygonSideColor={() => "rgba(0,0,0,0.05)"}
+      polygonLabel={getPolygonLabel}
+      polygonSideColor={getPolygonSideColor}
       polygonStrokeColor={(d) => d.properties.strokeColor}
       polygonStrokeWidth={(d) => d.properties.strokeWidth}
-      polygonAltitude={0.01}
+      polygonAltitude={getPolygonAltitude}
       // 10° em vez do padrão 5°: corta ~60% do custo de montar os polígonos.
       // Acima disso a tampa vira plana e afunda no globo em estados grandes.
       polygonCapCurvatureResolution={10}

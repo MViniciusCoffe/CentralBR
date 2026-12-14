@@ -38,6 +38,8 @@ The server-side `GET /api/indicadores` endpoint reads from Supabase. Without
 query parameters, it returns the available indicators. Use
 `/api/indicadores?slug=populacao&ano=2022` to retrieve that indicator's values
 by federative unit; `ano` is optional and defaults to the indicator's year.
+Without `ano`, the response also includes `registros`: every year's values as
+`{ uf, ano, valor }`, which the globe uses to show the most recent year.
 The API uses the publishable key on the server and never uses the secret key.
 
 ## Saved analyses

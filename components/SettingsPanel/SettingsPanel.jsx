@@ -7,7 +7,7 @@ import styles from "./Panel.module.css";
 import AboutSection from "./sections/AboutSection";
 import ViewSection from "./sections/ViewSection";
 
-export function SettingsPanel({ open, setOpen }) {
+export function SettingsPanel({ open, setOpen, indicadorProps }) {
   const [section, setSection] = useState("about");
 
   return (
@@ -71,7 +71,7 @@ export function SettingsPanel({ open, setOpen }) {
       </div>
       <div className={styles.bottomMenu}>
         {section === "about" && <AboutSection />}
-        {section === "view" && <ViewSection />}
+        {section === "view" && <ViewSection indicadorProps={indicadorProps} />}
       </div>
     </div>
   );
