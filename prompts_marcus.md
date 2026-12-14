@@ -237,7 +237,7 @@ Prompts que enviei ao Claude Code nas conversas deste projeto, separados por con
 >
 > - breve descrição da evolução em relação à semana anterior
 >
->  
+>
 >
 > Certifique-se de que, na documentação do projeto, você incluiu as interações com a IA (seus prompts). Você pode pedir para a própria IA fazer esse registro ou configurar um agente que faça isso automaticamente.
 > Período:

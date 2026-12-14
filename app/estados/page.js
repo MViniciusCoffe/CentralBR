@@ -152,7 +152,14 @@ export default async function EstadosPage({ searchParams }) {
 
   return (
     <>
-      <Form action="/estados" className={`${styles.cartao} ${styles.filtros}`}>
+      {/* Os campos usam defaultValue: sem a key, numa navegação no cliente
+          (como o "Limpar") o formulário não é recriado e mantém o texto
+          digitado antes. A key muda com os filtros e recria os campos. */}
+      <Form
+        key={`${regiaoValida}|${ordem}|${busca}`}
+        action="/estados"
+        className={`${styles.cartao} ${styles.filtros}`}
+      >
         <label className={styles.campo}>
           Região
           <select name="regiao" defaultValue={regiaoValida}>
